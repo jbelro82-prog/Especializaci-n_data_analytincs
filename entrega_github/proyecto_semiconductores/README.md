@@ -69,7 +69,7 @@ Se usan años completos (2015–2025); enero–agosto de 2026 solo sirve para co
 2. Ejecutar los notebooks en orden: `1_eda` → `2_ modelo_datos` → `3_ analisis` → `4_prevision`. Los datos ya están descargados en `datos/raw`, así que no hace falta volver a descargarlos.
 3. Abrir el dashboard desde la carpeta del proyecto:
    ```bash
-   python3 -m streamlit run Resumen.py
+      python3 -m streamlit run app.py
    ```
 
 Para volver a descargar los datos de Datacomex hace falta un token personal de su API. El script `scripts/descargar_datacomex_api.py` lo pide por pantalla (o lo lee de la variable de entorno `DATACOMEX_TOKEN`) y no lo guarda en ningún archivo.
