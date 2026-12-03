@@ -24,8 +24,10 @@ proyecto_semiconductores/
 ├── 2_ modelo_datos.ipynb       # Limpieza y modelo en estrella
 ├── 3_ analisis.ipynb           # Resultado 1 (dependencia) y puntuación de proveedores
 ├── 4_prevision.ipynb           # Resultado 2 (previsión) y reparto de la demanda
-├── Resumen.py                  # Dashboard de Streamlit: página principal
-├── pages/                      # Dashboard: Dependencia, Previsión, Proveedores, Caso de negocio
+├── ├── app.py                      # Presentación de Streamlit: se abre con este archivo
+├── Resumen.py                  # Presentación: conclusiones
+├── pages/                      # Presentación, anexo (previsión), gracias y páginas del dashboard
+├── imagenes/                   # Gráficos de las diapositivas
 ├── utils.py                    # Funciones comunes del dashboard
 ├── scripts/                    # Descarga de datos (Datacomex y Eurostat Comext)
 ├── datos/
