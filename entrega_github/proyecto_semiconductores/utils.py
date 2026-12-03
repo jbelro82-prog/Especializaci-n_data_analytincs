@@ -9,7 +9,27 @@ FIN = "2025-12-01"                       # periodo común del análisis: años c
 
 CODIGOS = {"id_pais": str, "partner": str, "codigo": str, "familia": str, "partida": str,
            "rama_codigo": str, "nace": str}
-COLORES_REGION = {"UE": "#1f77b4", "Asia": "#d62728", "resto": "#2ca02c"}
+# Paleta de la presentación (la misma que .streamlit/config.toml)
+AZUL = "#14213D"          # azul marino: lo principal y la UE
+NARANJA = "#F2994A"       # naranja: lo que se quiere destacar y Asia (el riesgo)
+NARANJA_OSCURO = "#B4530F"
+GRIS_AZUL = "#9AA5B8"     # secundario
+ARENA = "#C9C3B5"         # situación de referencia
+AZUL_MEDIO = "#3D5A80"
+COLORES_REGION = {"UE": AZUL, "Asia": NARANJA, "resto": GRIS_AZUL}
+
+# Comext da los socios con código ISO de dos letras y nombre largo en inglés: nombres cortos en español
+# para los principales; el resto, el nombre en inglés sin las notas entre paréntesis.
+NOMBRES_ES = {"DE": "Alemania", "NL": "Países Bajos", "JP": "Japón", "CN": "China", "FR": "Francia",
+              "CZ": "República Checa", "US": "Estados Unidos", "GB": "Reino Unido", "BE": "Bélgica",
+              "IT": "Italia", "TW": "Taiwán", "PT": "Portugal", "MY": "Malasia", "HU": "Hungría",
+              "TH": "Tailandia", "KR": "Corea del Sur", "SG": "Singapur", "PH": "Filipinas", "CH": "Suiza",
+              "AT": "Austria", "IE": "Irlanda", "PL": "Polonia", "IL": "Israel", "VN": "Vietnam",
+              "HK": "Hong Kong", "IN": "India", "SE": "Suecia", "MX": "México", "MA": "Marruecos"}
+# Mismos países que la región «Asia» de dim_pais_origen (Datacomex), con su código ISO
+ASIA_ISO = {"LB", "SY", "IQ", "IR", "IL", "PS", "TL", "JO", "SA", "KW", "BH", "QA", "AE", "OM", "YE", "AF",
+            "PK", "IN", "BD", "MV", "LK", "NP", "BT", "MM", "TH", "LA", "VN", "KH", "ID", "MY", "BN", "SG",
+            "PH", "CN", "KP", "KR", "JP", "TW", "HK", "MO"}
 
 
 @st.cache_data
@@ -40,6 +60,11 @@ def expedicion_chips():
          .merge(leer("dim_socio_comext")[["partner", "nombre", "tipo_socio", "ue"]], on="partner"))
     d = d[(d["bloque"] == "chips") & (d["tipo_socio"] != "no especificado") & (d["fecha"] <= FIN)].copy()
     d["anio"] = d["fecha"].dt.year
+    corto = d["nombre"].str.split(" (", regex=False).str[0]
+    d["pais_es"] = d["partner"].map(NOMBRES_ES).fillna(corto)             # solo para mostrar
+    d["region"] = "resto"
+    d.loc[d["partner"].isin(ASIA_ISO), "region"] = "Asia"
+    d.loc[d["ue"] == "UE", "region"] = "UE"
     return d.rename(columns={"nombre": "pais"})
 
 
