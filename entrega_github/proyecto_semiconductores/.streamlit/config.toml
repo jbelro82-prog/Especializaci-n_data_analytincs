@@ -1,0 +1,24 @@
+# Tema de la app: los mismos colores y tipografías que la presentación (Slides).
+# Azul marino #14213D · crema #F7F6F2 · arena #E9E6DD · naranja #F2994A · naranja oscuro #B4530F
+
+[theme]
+base = "light"
+primaryColor = "#F2994A"
+backgroundColor = "#F7F6F2"
+secondaryBackgroundColor = "#E9E6DD"
+textColor = "#14213D"
+linkColor = "#B4530F"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap, sans-serif"
+headingFont = "Space Grotesk:https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap, sans-serif"
+chartCategoricalColors = ["#14213D", "#F2994A", "#9AA5B8", "#B4530F", "#3D5A80", "#C9C3B5"]
+# Cuadros informativos (st.info) en azul marino suave y de respuesta (st.success) en naranja suave
+blueBackgroundColor = "#E3E7EF"
+blueTextColor = "#14213D"
+greenBackgroundColor = "#FBE7D6"
+greenTextColor = "#14213D"
+
+[theme.sidebar]
+backgroundColor = "#14213D"
+secondaryBackgroundColor = "#1F2E50"
+textColor = "#F7F6F2"
+primaryColor = "#F2994A"
